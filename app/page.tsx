@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Focus, Users, LayoutDashboard } from "lucide-react";
+import Button from "./components/Button";
 
 export default function Home() {
   return (
@@ -26,32 +27,19 @@ function TopNavBar() {
           Mirafoc
         </Link>
 
-        <ul className="hidden md:flex items-center gap-8">
-          <li>
-            <Link
-              href="/dashboard"
-              className="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:-translate-y-0.5 transition-all duration-200"
-            >
-              Dashboard
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/templates"
-              className="font-label-md text-label-md text-on-surface-variant hover:text-primary hover:-translate-y-0.5 transition-all duration-200"
-            >
-              Templates
-            </Link>
-          </li>
-        </ul>
-
         <div className="flex items-center gap-4">
-          <button className="hidden md:block font-label-md text-label-md text-on-surface-variant hover:text-primary hover:-translate-y-0.5 transition-all duration-200">
+          <Link
+            href="/login"
+            className="hidden md:inline-flex items-center justify-center font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200"
+          >
             Log In
-          </button>
-          <button className="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-md text-label-md hover:-translate-y-0.5 transition-transform duration-200 shadow-sm">
+          </Link>
+          <Link
+            href="/sign-up"
+            className="inline-flex items-center justify-center bg-primary text-on-primary rounded-full px-6 py-2.5 font-label-md text-label-md shadow-sm hover:-translate-y-0.5 hover:shadow-cta transition-all duration-200 active:scale-95"
+          >
             Sign Up
-          </button>
+          </Link>
         </div>
       </div>
     </nav>
@@ -75,10 +63,13 @@ function Hero() {
       </p>
 
       <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
-        <button className="bg-primary text-on-primary px-8 py-4 rounded-full font-label-md text-label-md hover:-translate-y-0.5 transition-transform duration-200 shadow-cta text-lg flex items-center gap-2">
+        <Button variant="pill" className="px-8 py-4 text-lg shadow-cta">
           Get Started for Free
           <ArrowRight size={20} />
-        </button>
+        </Button>
+        <Button variant="ghost" className="px-8 py-4 text-lg">
+          See a Live Demo
+        </Button>
       </div>
     </section>
   );
@@ -144,21 +135,89 @@ function FeatureHighlights() {
 function AppPreview() {
   return (
     <section className="mt-32 w-full max-w-[1000px] mx-auto">
-      <div className="relative w-full aspect-video rounded-[2rem] shadow-soft-lg overflow-hidden border-4 border-surface-container-lowest bg-surface">
-        <div
-          className="bg-cover bg-center w-full h-full"
-          role="img"
-          aria-label="A clean, minimalist UI preview of the Mirafoc whiteboard app in soft lavender and pale blue tones"
-          style={{
-            backgroundImage:
-              "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCrmrbFAJCI4E8C4S0Rt5Xg8eP0VNQbg7XUhxWWpe5KToXNbCPNnZ27sZSXdKqtcDWUnL-TeSW0-Ap3aWSjqaYJQeRhb9yjaLYWhYErq7kqtXirwR7sWLwRWqE25tkoC0oDwtR49S8g3cKQTtL3EC1KRDyHAKdWFH8235vDue3lGC6UjOdBoy4UVnbZmMmL7ZNN2HA4WiQbY-yJYUEjj3ES8trBG2dERnd3HuSNhipDFu-wd3hp4qwbyt5wE79dn_5v1b_CkWgs2sb5')",
-          }}
-        />
-        <div className="absolute top-6 left-6 right-6 flex justify-between items-center opacity-80 pointer-events-none">
+      <div className="relative w-full aspect-video rounded-[2rem] shadow-soft-lg overflow-hidden border-4 border-surface-container-lowest bg-surface-container-lowest">
+        {/* Fake browser chrome */}
+        <div className="flex items-center gap-4 h-12 px-6 border-b border-surface-container bg-surface-container-lowest">
           <div className="flex gap-2">
-            <div className="w-3 h-3 rounded-full bg-surface-container-high" />
-            <div className="w-3 h-3 rounded-full bg-surface-container-high" />
-            <div className="w-3 h-3 rounded-full bg-surface-container-high" />
+            <div className="w-3 h-3 rounded-full bg-error/40" />
+            <div className="w-3 h-3 rounded-full bg-secondary-container" />
+            <div className="w-3 h-3 rounded-full bg-primary-container" />
+          </div>
+          <div className="flex-1 flex justify-center">
+            <div className="px-4 py-1 rounded-full bg-surface-container-low text-label-sm font-label-sm text-on-surface-variant">
+              app.mirafoc.com/board/deep-work
+            </div>
+          </div>
+        </div>
+
+        {/* Board canvas */}
+        <div className="relative w-full h-[calc(100%-3rem)] bg-gradient-zen overflow-hidden">
+          {/* Dot grid backdrop */}
+          <div
+            className="absolute inset-0 opacity-40"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle, #4b53bb33 1px, transparent 1px)",
+              backgroundSize: "24px 24px",
+            }}
+          />
+
+          {/* Mini toolbar */}
+          <div className="absolute top-6 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-surface-container-lowest rounded-full shadow-soft px-2 py-2">
+            {[Focus, Users, LayoutDashboard].map((Icon, i) => (
+              <div
+                key={i}
+                className={`w-9 h-9 rounded-full flex items-center justify-center ${i === 0
+                    ? "bg-primary text-on-primary"
+                    : "text-on-surface-variant"
+                  }`}
+              >
+                <Icon size={18} />
+              </div>
+            ))}
+          </div>
+
+          {/* Sticky notes */}
+          <div className="absolute left-[8%] top-[28%] w-40 rounded-2xl bg-secondary-container/60 shadow-soft p-4 -rotate-3">
+            <p className="font-label-md text-label-md text-on-secondary-container">
+              Ship the onboarding flow
+            </p>
+          </div>
+
+          <div className="absolute left-[32%] top-[52%] w-44 rounded-2xl bg-primary-container/50 shadow-soft p-4 rotate-2">
+            <p className="font-label-md text-label-md text-on-primary-container">
+              Deep focus: 25 min
+            </p>
+          </div>
+
+          <div className="absolute right-[10%] top-[22%] w-40 rounded-2xl bg-surface-container-lowest shadow-soft p-4 -rotate-2 border-t border-surface-container">
+            <p className="font-label-md text-label-md text-on-background">
+              Sync with design
+            </p>
+          </div>
+
+          {/* Central focus card */}
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-64 rounded-3xl bg-surface-container-lowest shadow-soft-lg p-6 flex flex-col items-center text-center">
+            <div className="w-12 h-12 rounded-2xl bg-primary-container/20 flex items-center justify-center text-primary mb-3">
+              <Focus size={24} />
+            </div>
+            <p className="font-headline-md text-headline-md text-on-background mb-1">
+              23:41
+            </p>
+            <p className="font-label-sm text-label-sm text-on-surface-variant">
+              DEEP FOCUS ACTIVE
+            </p>
+          </div>
+
+          {/* Avatars (multiplayer presence) */}
+          <div className="absolute bottom-6 right-6 flex -space-x-2">
+            {["#8b93ff", "#aeb3fe", "#a09c94"].map((color, i) => (
+              <div
+                key={i}
+                className="w-8 h-8 rounded-full border-2 border-surface-container-lowest"
+                style={{ backgroundColor: color }}
+              />
+            ))}
           </div>
         </div>
       </div>
@@ -210,4 +269,4 @@ function Footer() {
       </div>
     </footer>
   );
-} 
+}
