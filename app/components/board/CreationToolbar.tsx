@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, X } from 'lucide-react';
-import { useBoardStore } from '@/store/boardStore';
-import { MOCK_ELEMENTS, BoardElement } from '@/lib/mock-data/elements';
+import { Plus } from 'lucide-react';
+import { useBoardElementActions, useBoardElements } from '@/store/boardStore';
+import { BoardElement } from '@/lib/mock-data/elements';
 import { USER_COLORS } from '@/lib/mock-data/users';
 
 const ELEMENT_TEMPLATES = [
@@ -56,7 +56,8 @@ interface CreationToolbarProps {
 
 export function CreationToolbar({ isDarkMode = false }: CreationToolbarProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const { addElement, elements } = useBoardStore();
+  const { addElement } = useBoardElementActions();
+  const elements = useBoardElements();
 
   const handleAddElement = (type: string) => {
     const template = ELEMENT_TEMPLATES.find((t) => t.type === type);

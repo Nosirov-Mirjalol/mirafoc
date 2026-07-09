@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useBoardStore } from '@/store/boardStore';
 import { Element } from './Element';
@@ -9,9 +9,10 @@ import { MOCK_USERS } from '@/lib/mock-data/users';
 
 interface CanvasProps {
   isDarkMode?: boolean;
+  className?: string;
 }
 
-export function Canvas({ isDarkMode = false }: CanvasProps) {
+export function Canvas({ isDarkMode = false, className }: CanvasProps) {
   const canvasRef = useRef<HTMLDivElement>(null);
   const {
     elements,
@@ -31,15 +32,15 @@ export function Canvas({ isDarkMode = false }: CanvasProps) {
   return (
     <motion.div
       ref={canvasRef}
-      className="relative w-full h-screen overflow-hidden"
+      className={`${className ?? ""} relative overflow-hidden`}
       style={{
         backgroundColor: isDeepFocus
           ? isDarkMode
             ? '#0a0a0a'
             : '#1a1a1a'
           : isDarkMode
-            ? '#0f0f0f'
-            : '#f8f9fa',
+          ? '#0f0f0f'
+          : '#f8f9fa',
       }}
       animate={{
         backgroundColor: isDeepFocus
@@ -47,8 +48,8 @@ export function Canvas({ isDarkMode = false }: CanvasProps) {
             ? '#0a0a0a'
             : '#1a1a1a'
           : isDarkMode
-            ? '#0f0f0f'
-            : '#f8f9fa',
+          ? '#0f0f0f'
+          : '#f8f9fa',
       }}
       transition={{ duration: 0.3 }}
     >
@@ -69,7 +70,7 @@ export function Canvas({ isDarkMode = false }: CanvasProps) {
       )}
 
       {/* Canvas container with zoom and pan */}
-      <motion.div
+      <div
         className="absolute"
         style={{
           transform: `translate(${panX}px, ${panY}px) scale(${scale})`,
@@ -85,6 +86,9 @@ export function Canvas({ isDarkMode = false }: CanvasProps) {
               opacity: isDeepFocus && selectedElementId !== element.id ? 0.2 : 1,
               scale: 1,
             }}
+            // This wrapper only ever animates opacity/scale on
+            // select/deep-focus changes — never position — so its spring
+            // transition can never fight with the card's own drag transform.
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           >
             <Element
@@ -123,7 +127,7 @@ export function Canvas({ isDarkMode = false }: CanvasProps) {
             </motion.div>
           );
         })}
-      </motion.div>
+      </div>
 
       {/* Deep Focus Overlay */}
       {isDeepFocus && (

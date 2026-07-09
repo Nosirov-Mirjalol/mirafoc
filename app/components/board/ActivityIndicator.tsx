@@ -1,6 +1,6 @@
 'use client';
 
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 interface ActivityIndicatorProps {
   userId: string;
@@ -27,14 +27,24 @@ export function ActivityIndicator({
     <motion.div
       className="absolute pointer-events-none"
       style={{
-        left: x,
-        top: y,
+        left: 0,
+        top: 0,
+        // Same translate3d approach as Element.tsx, driven by the same
+        // element.x / element.y values — this is what keeps the badge and
+        // the card perfectly locked together during a drag. Using left/top
+        // here (a different transform system than the card) was the root
+        // cause of the two moving at visibly different speeds.
+        transform: `translate3d(${x}px, ${y}px, 0)`,
         width,
         height,
       }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
+      // No spring/duration here for position — position comes purely from
+      // the transform above and updates in perfect lockstep with the
+      // element's own x/y on every render, every frame.
+      transition={{ duration: 0.15 }}
     >
       {/* Border highlight */}
       <div

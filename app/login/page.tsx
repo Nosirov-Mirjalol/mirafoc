@@ -42,15 +42,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div
-      className="min-h-screen flex items-center justify-center p-margin-mobile md:p-margin-desktop"
-      style={{
-        background: "linear-gradient(135deg, #e0e0ff 0%, #d3e4fe 100%)",
-      }}
-    >
-      <div className="bg-surface-container-lowest rounded-xl shadow-soft w-full max-w-md p-stack-lg flex flex-col gap-stack-md border border-surface-container-low">
+    <div className="min-h-screen flex items-center justify-center p-margin-mobile md:p-margin-desktop bg-background text-on-background">
+      <div className="w-full max-w-md rounded-[1.75rem] border border-surface-container-low bg-surface-container-lowest p-stack-lg shadow-soft">
         <div className="text-center space-y-2">
-          <h1 className="font-headline-lg text-headline-lg text-primary tracking-tight">
+          <h1 className="font-headline-lg text-headline-lg text-on-background font-semibold tracking-tight">
             Welcome back
           </h1>
           <p className="font-body-md text-body-md text-on-surface-variant">
@@ -72,7 +67,7 @@ export default function LoginPage() {
                 className="absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant pointer-events-none"
               />
               <input
-                className="w-full bg-surface-bright border-2 border-transparent focus:border-primary focus:bg-surface-container-lowest rounded-lg pl-12 pr-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline-variant outline-none transition-all shadow-sm"
+                className="w-full bg-surface-container-low border-2 border-transparent focus:border-primary focus:bg-surface-container-lowest rounded-lg pl-12 pr-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline-variant outline-none transition-all"
                 id="email"
                 name="email"
                 placeholder="you@example.com"
@@ -105,7 +100,7 @@ export default function LoginPage() {
                 className="absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant pointer-events-none"
               />
               <input
-                className="w-full bg-surface-bright border-2 border-transparent focus:border-primary focus:bg-surface-container-lowest rounded-lg pl-12 pr-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline-variant outline-none transition-all shadow-sm"
+                className="w-full bg-surface-container-low border-2 border-transparent focus:border-primary focus:bg-surface-container-lowest rounded-lg pl-12 pr-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline-variant outline-none transition-all"
                 id="password"
                 name="password"
                 placeholder="••••••••"

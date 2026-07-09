@@ -80,7 +80,7 @@ export default function DashboardPage() {
                     key={board.id}
                     title={board.title}
                     updatedAt={board.updatedAt}
-                    href={`/dashboard/boards/${board.id}`}
+                    href={`/board/${board.id}`}
                     icon={board.colorVariant === "secondary" ? Table2 : LayoutGrid}
                     colorVariant={board.colorVariant}
                   />
